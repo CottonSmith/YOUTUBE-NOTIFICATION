@@ -9,7 +9,8 @@ from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
 from db import write_to_json
 from db import read_json
-from config import token
+from init import bot
+
 
 
 
@@ -25,13 +26,13 @@ class States(StatesGroup):
 
 
 
-bot = Bot(token=token)
+
 disp = Dispatcher()
 
 @disp.message(F.text=="/start")
 async def  start(messege): 
     print(messege)
-    user = {"tg_id": messege.from_user.id,"channels": [],"notification_active": True}
+    user = {"tg_id": messege.from_user.id,"channels": [],"notification_active": True,"Chat_Id": messege.chat.id}
     x = "No"
     read = read_json("database.json")
  
@@ -48,12 +49,12 @@ async def  start(messege):
 @disp.message(F.text=="chanels")
 async def  start(messege): 
     print(messege)
-    await messege.answer(f"Нажата кнопка chanels", reply_markup=notiflication_alerts)
+    await messege.answer(f"вы зашли в меню бота", reply_markup=notiflication_alerts)
 
 @disp.message(F.text=="exit_main_menu")
 async def  start(messege): 
     print(messege)
-    await messege.answer(f"Нажата кнопка exit_main_menu", reply_markup=main_menu)
+    await messege.answer(f"вы вышли в главное меню", reply_markup=main_menu)
 
 
 
@@ -69,13 +70,17 @@ async def  start(messege, state: FSMContext):
 
 @disp.message(States.waiting_chanell)
 async def process_age(messege, state: FSMContext):
+    if "https://www.youtube.com/@" not in messege.text:
+        await messege.answer("ты тут это дурака из меня не делай и давай пиши снова")
+        return
+
 
     await messege.answer(f"Ваш канал {messege.text} добавлен")
     await state.clear()
     read = read_json("database.json")
  
     for i in read:
-
+        
 
         if i["tg_id"] == messege.from_user.id:
             
