@@ -1,19 +1,43 @@
 from aiogram.types import ReplyKeyboardMarkup,KeyboardButton
+from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 
 
 
 
-main_menu = ReplyKeyboardMarkup(resize_keyboard=True, keyboard = [
-[KeyboardButton(text=("start/stop_all")),KeyboardButton(text=("chanels"))],
+# # main_menu = ReplyKeyboardMarkup(resize_keyboard=True, keyboard = [
+# # [KeyboardButton(text=("start/stop_all")),KeyboardButton(text=("chanels"))],
 
 
 
+# ])
+
+
+
+
+notiflication_alerts = InlineKeyboardMarkup(inline_keyboard= [
+    [
+        InlineKeyboardButton(text="start/stop_all", callback_data="Получать уведомления")
+    ],
+    [
+        InlineKeyboardButton(text="watch_channels", callback_data="watch_channels"),
+    ],
+    [
+        InlineKeyboardButton(text="add_chanel", callback_data="add_chanel"), InlineKeyboardButton(text="remove_channel", callback_data="remove_channel")
+    ],
+
+    
 ])
-notiflication_alerts = ReplyKeyboardMarkup(resize_keyboard=True, keyboard = [
-[KeyboardButton(text=("watch_channels"))],
-[KeyboardButton(text=("add_chanel")) , KeyboardButton(text=("remove_channel"))],
-[KeyboardButton(text=("exit_main_menu"))]
 
 
-
-])
+def genering_klaviatura(chanels):
+    list = []
+    for chanel_name in chanels:
+        list.append([
+            InlineKeyboardButton(text= chanel_name, callback_data=f"remove_{chanel_name}")
+        ])
+    list.append([
+        InlineKeyboardButton(text="назад",callback_data= "main menu" )
+    ])
+    test = InlineKeyboardMarkup(inline_keyboard = list)
+    
+    return test

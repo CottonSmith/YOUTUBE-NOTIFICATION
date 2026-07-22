@@ -2,8 +2,9 @@ from aiogram.types import BotCommand
 from aiogram import Bot,Dispatcher,F
 import asyncio
 import random 
-from keyboards import main_menu
+from aiogram.types import CallbackQuery
 from keyboards import notiflication_alerts
+from keyboards import genering_klaviatura
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.fsm.context import FSMContext
@@ -44,7 +45,15 @@ async def  start(messege):
     if x == "No":
         read.append(user)
         write_to_json(what_write=read,where_write="database.json")
-    await messege.answer(f"здрасте! {messege.from_user.first_name} {messege.from_user.last_name}",reply_markup=main_menu)
+    # await messege.answer(f"здрасте! {messege.from_user.first_name}",reply_markup=genering_klaviatura(chanels=["sdasda", "ya shas puknu", 'grom']))
+    await messege.answer(f"здрасте! {messege.from_user.first_name}",reply_markup=notiflication_alerts)
+
+
+@disp.message(F.data.startswith('remove_'))
+async def  start(callback:CallbackQuery, state: FSMContext):
+    print(callback)
+    
+
 
 @disp.message(F.text=="chanels")
 async def  start(messege): 
@@ -54,17 +63,18 @@ async def  start(messege):
 @disp.message(F.text=="exit_main_menu")
 async def  start(messege): 
     print(messege)
-    await messege.answer(f"вы вышли в главное меню", reply_markup=main_menu)
+    await messege.answer(f"вы вышли в главное меню", reply_markup=notiflication_alerts)
 
 
 
 
 
 
-@disp.message(F.text=="add_chanel")
-async def  start(messege, state: FSMContext): 
-    print(messege)
-    await messege.answer(f"Введите название канала")
+
+@disp.callback_query(F.data == "add_chanel")
+async def  start(callback:CallbackQuery, state: FSMContext): 
+
+    await callback.message.answer(f"Введите название канала")
     await state.set_state(States.waiting_chanell)
     
 
@@ -88,27 +98,24 @@ async def process_age(messege, state: FSMContext):
             break
     write_to_json(what_write=read,where_write="database.json")
 
-@disp.message(F.text=="watch_channels")
-async def  watch(messege): 
-    print(messege)
+@disp.callback_query(F.data=="watch_channels")
+async def  watch_channels(callback:CallbackQuery): 
     users = read_json("database.json")
  
     for user in users:
 
 
-        if user["tg_id"] == messege.from_user.id:
+        if user["tg_id"] == callback.from_user.id:
             
             
-            Name = "*Ваши каналы:*\n\n "
+            Name = []
             for channel in user["channels"]:
-                Name = (f"{Name}- `{channel["link"]}`\n")
-            print(Name)
-            await messege.answer(str(Name), 
-            parse_mode="Markdown")
+                Name.append(channel["link"])
+            await callback.message.answer(f"cписок каналов:",reply_markup=genering_klaviatura(chanels=Name))
 
-@disp.message(F.text=="remove_channel")
-async def  remove(messege, state: FSMContext): 
-    print(messege)
+@disp.callback_query(F.data == "remove_channel")
+async def  remove(callback:CallbackQuery, state: FSMContext): 
+   
     users = read_json("database.json")
  
     for user in users:
