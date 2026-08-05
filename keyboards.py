@@ -33,11 +33,23 @@ def genering_klaviatura(chanels):
     list = []
     for chanel_name in chanels:
         list.append([
-            InlineKeyboardButton(text= chanel_name, callback_data=f"remove_{chanel_name}")
+            InlineKeyboardButton(text= chanel_name, callback_data=f"watch_{chanel_name}")
         ])
     list.append([
-        InlineKeyboardButton(text="назад",callback_data= "main menu" )
+        InlineKeyboardButton(text="назад",callback_data= "back_to_main_menu" )
     ])
     test = InlineKeyboardMarkup(inline_keyboard = list)
     
     return test
+
+
+Remove_channel = InlineKeyboardMarkup(inline_keyboard= [
+    [
+        InlineKeyboardButton(text="удалить канал", callback_data="remove_channel")
+    ],
+    [
+        InlineKeyboardButton(text="назад", callback_data="back_to_menu")
+    ]
+
+    
+])
