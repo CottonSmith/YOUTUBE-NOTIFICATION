@@ -1,10 +1,6 @@
-from selenium import webdriver
+
 from time import sleep
-from selenium.webdriver.common.by import By
-from webdriver_manager.chrome import ChromeDriverManager
-# driver = webdriver.Chrome()
-from selenium.webdriver.chrome.options import Options
-from selenium_stealth import stealth
+
 from seleniumbase import SB
 from aiogram.types import BotCommand
 from aiogram import Bot,Dispatcher,F
@@ -71,7 +67,17 @@ with SB(uc=True, browser="chrome",do_not_track=True,user_data_dir="user_data",un
                                 # если есть новые видео
                                 print(user["Chat_Id"],chanel,video_title.text)
                                 name_of_chanel = chanel["link"].split("@")[1]
-                                tekst = f"На канале [{name_of_chanel}]({chanel['link']}) \nНовое видео **{video_title.text}** \n\n{video_url}"
+                                # tekst = f"На канале [{name_of_chanel}]({chanel['link']}) \nНовое видео **{video_title.text}** \n\n{video_url}"
+                                tekst = f"""
+🔔 **НОВОЕ ВИДЕО НА YOUTUBE!**
+
+📺 **Канал:** [{name_of_chanel}]({chanel['link']})
+
+▶️ **Смотреть видео:**  
+[{video_title.text}]({video_url})
+
+━━━━━━━━━━━━━━━━━━
+🤖 *Уведомление от бота*"""
                                 send_message(id=user['Chat_Id'],text=tekst, bot_token=token)
                                 chanel["last_video_name"] = video_title.text
                                 write_to_json(what_write=polzovatel,where_write="database.json")
